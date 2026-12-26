@@ -1,6 +1,6 @@
 # Customer 360 CDC Platform
 
-A production-grade, enterprise Lakehouse platform executing end-to-end Change Data Capture (CDC), Slowly Changing Dimensions (SCD Type 2), and Medallion Architecture processing for Customer 360 analytics, powered by **Databricks**, **Delta Lake**, **Unity Catalog**, and **Databricks Asset Bundles (DAB)**.
+A personal Databricks project: a Lakehouse platform executing end-to-end Change Data Capture (CDC), Slowly Changing Dimensions (SCD Type 2), and Medallion Architecture processing for Customer 360 analytics, powered by **Databricks**, **Delta Lake**, **Unity Catalog**, and **Databricks Asset Bundles (DAB)**.
 
 ---
 
