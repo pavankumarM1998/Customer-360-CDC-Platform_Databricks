@@ -114,10 +114,17 @@ Silver tables enforce data cleanliness, data typing, and strict referential vali
 | `is_current` | `BOOLEAN` | No | `true` if currently active version |
 
 ### Unified Analytical View: `customer360_dev.gold.agg_customer_360`
-Consolidates metrics per customer:
-- `total_orders_count`
-- `lifetime_spend_amount`
-- `active_subscriptions_count`
-- `open_support_tickets_count`
-- `last_order_timestamp`
-- `primary_shipping_city`, `primary_shipping_state`, `primary_shipping_country`
+One row for each current customer. The view is created by `notebooks/10_gold_build.py`, which also checks its totals against the Gold tables.
+
+| Column | Type | Nullable | Description |
+| :--- | :--- | :--- | :--- |
+| `customer_id` | `STRING` | No | Customer business key |
+| `total_orders_count` | `BIGINT` | No | All orders, in any status |
+| `lifetime_spend_amount` | `DECIMAL(24,2)` | Yes | Order value without cancelled and returned orders. Empty if the customer paid in several currencies, because amounts in different currencies cannot be added |
+| `spend_currency` | `STRING` | Yes | Currency of the spend, or `MULTIPLE`. Empty if there is no spend |
+| `last_order_timestamp` | `TIMESTAMP` | Yes | Time of the latest order, in any status |
+| `active_subscriptions_count` | `BIGINT` | No | Subscriptions with the status `ACTIVE` |
+| `open_support_tickets_count` | `BIGINT` | No | Tickets with the status `OPEN` or `IN_PROGRESS` |
+| `primary_shipping_city` | `STRING` | Yes | From the shipping address, or from the primary address if the customer has no shipping address |
+| `primary_shipping_state` | `STRING` | Yes | From the same address as the city |
+| `primary_shipping_country` | `STRING` | Yes | From the same address as the city |
